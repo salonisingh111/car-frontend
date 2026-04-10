@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zainab's Car | Perfection in Motion</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+    <!-- Splash Screen Preloader -->
+    <div class="splash-screen">
+        <video autoplay muted loop playsinline class="splash-video" style="position: absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; z-index:0; opacity: 0.6;">
+            <source src="https://cdn.pixabay.com/video/2019/08/18/26078-353995514_large.mp4" type="video/mp4">
+        </video>
+        <div class="splash-content" style="z-index: 1;">
+            <h1 class="splash-logo" style="text-shadow: 0 0 20px rgba(255,255,255,0.8);">Zainab's Car</h1>
+            <p class="splash-subtitle" style="color:white; font-family:var(--font-heading); letter-spacing: 3px; font-size: 1.2rem; text-transform: uppercase;">System Initializing...</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Zainab's Car</div>
+        <div class="nav-menu" id="nav-menu">
+            <div class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="models.html">Models</a>
+                <a href="auth.html">Account</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <a href="auth.html" class="btn-primary">Sign In</a>
+            </div>
+        </div>
+        <div class="hamburger" id="hamburger">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-animation fade-up" data-delay="0.2">
+                <!-- Custom SVG Auto-Opening Car -->
+                <svg viewBox="-50 0 900 400" preserveAspectRatio="xMidYMid meet" class="car-svg">
+                    <defs>
+                        <linearGradient id="luxuryPaint" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#141414" />
+                            <stop offset="50%" stop-color="#2a2a2a" />
+                            <stop offset="100%" stop-color="#020202" />
+                        </linearGradient>
+                        <linearGradient id="goldAccents" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#e6c27a" />
+                            <stop offset="50%" stop-color="#d4af37" />
+                            <stop offset="100%" stop-color="#997a00" />
+                        </linearGradient>
+                        <linearGradient id="sheen" x1="-100%" y1="0%" x2="0%" y2="0%">
+                            <stop offset="0%" stop-color="transparent" />
+                            <stop offset="50%" stop-color="rgba(255,255,255,0.2)" />
+                            <stop offset="100%" stop-color="transparent" />
+                            <animate attributeName="x1" values="-100%; 200%" dur="3s" repeatCount="indefinite"/>
+                            <animate attributeName="x2" values="0%; 300%" dur="3s" repeatCount="indefinite"/>
+                        </linearGradient>
+                        <pattern id="carbon" width="4" height="4" patternUnits="userSpaceOnUse">
+                            <path d="M0,0 L2,2 M2,0 L4,2 M0,2 L2,4 M2,2 L4,4" stroke="#444" stroke-width="0.5"/>
+                        </pattern>
+                        <radialGradient id="rimGlow" cx="50%" cy="50%" r="50%">
+                            <stop offset="60%" stop-color="#111" />
+                            <stop offset="90%" stop-color="#d4af37" />
+                            <stop offset="100%" stop-color="#333" />
+                        </radialGradient>
+                        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                            <feGaussianBlur stdDeviation="8" result="blur"/>
+                            <feMerge>
+                                <feMergeNode in="blur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    
+                    <!-- Podium / Floor -->
+                    <ellipse cx="400" cy="335" rx="380" ry="12" fill="#050505" stroke="url(#goldAccents)" stroke-width="1"/>
+                    <rect x="200" y="333" width="400" height="2" fill="#d4af37" filter="url(#glow)"/>
+
+                    <g class="hypercar-body">
+                        <!-- Car Base Chassis -->
+                        <!-- Wheel arch cutouts: 
+                             Rear: 170 to 290
+                             Front: 550 to 670 -->
+                        <path d="
+                            M 80 270
+                            L 60 210
+                            L 140 160
+                            L 280 110
+                            L 420 110
+                            L 550 150
+                            L 720 190
+                            L 760 240
+                            L 740 270
+                            L 670 270
+                            C 670 190, 550 190, 550 270
+                            L 290 270
+                            C 290 190, 170 190, 170 270
+                            Z" 
+                            fill="url(#luxuryPaint)" stroke="#555" stroke-width="1.5" stroke-linejoin="round"/>
+                        
+                        <!-- Side Skirt Gold Line -->
+                        <path d="M 290 268 L 550 268" stroke="url(#goldAccents)" stroke-width="3" filter="url(#glow)"/>
+
+                        <!-- Interior (Exposed when door opens) -->
+                        <path d="M 280 110 L 420 110 L 520 150 L 500 260 L 290 260 Z" fill="#090909" stroke="#1a1a1a"/>
+                        <!-- Steering wheel -->
+                        <path d="M 460 160 L 470 140 L 480 160 Z" fill="none" stroke="#777" stroke-width="3"/>
+                        <line x1="450" y1="170" x2="490" y2="150" stroke="url(#goldAccents)" stroke-width="4"/>
+                        <!-- Dashboard glow -->
+                        <polygon points="490,160 510,150 510,180 480,180" fill="#00ffcc" filter="url(#glow)" opacity="0.6"/>
+                        <!-- Luxury Racing Seat -->
+                        <rect x="330" y="240" width="60" height="20" rx="5" fill="#550000"/>
+                        <path d="M 330 240 L 310 140 L 340 130 L 360 200 Z" fill="#aa0011" stroke="#ff3344" stroke-width="2"/>
+                        <rect x="315" y="115" width="25" height="20" rx="5" fill="#330000"/>
+
+                        <!-- Animated Scissor Door -->
+                        <g class="lambo-door" style="transform-origin: 520px 150px;">
+                            <!-- Panel -->
+                            <path d="M 280 110 L 420 110 L 520 150 L 500 265 L 290 265 Z" fill="url(#luxuryPaint)" stroke="url(#goldAccents)" stroke-width="2" stroke-linejoin="round"/>
+                            <!-- Carbon Accent -->
+                            <path d="M 290 230 L 490 230 L 495 250 L 290 250 Z" fill="url(#carbon)"/>
+                            <!-- Window -->
+                            <path d="M 290 120 L 415 120 L 490 150 L 470 180 L 290 180 Z" fill="rgba(10,10,10,0.85)" stroke="#333" stroke-width="1"/>
+                            <!-- Moving Light Reflection -->
+                            <path d="M 290 120 L 415 120 L 490 150 L 500 265 L 290 265 Z" fill="url(#sheen)"/>
+                            <!-- Door Handle -->
+                            <rect x="440" y="190" width="35" height="6" rx="3" fill="#fff" filter="url(#glow)"/>
+                        </g>
+
+                        <!-- Headlight -->
+                        <path d="M 700 180 L 755 210 L 700 195 Z" fill="#ffffff" filter="url(#glow)"/>
+                        <path d="M 755 210 L 880 240 L 755 220 Z" fill="rgba(255,255,255,0.4)" filter="url(#glow)"/>
+                        <!-- Tail light -->
+                        <path d="M 80 180 L 60 210 L 80 200 Z" fill="#ff0044" filter="url(#glow)"/>
+                        <path d="M 60 210 L -40 220 L 60 215 Z" fill="rgba(255,0,50,0.4)" filter="url(#glow)"/>
+
+                        <!-- Wheels Group -->
+                        <g transform="translate(230, 260)">
+                            <circle r="55" fill="#0a0a0a" stroke="#111" stroke-width="4"/>
+                            <circle r="40" fill="none" stroke="#555" stroke-width="8"/>
+                            <path d="M 25 -25 Q 35 0 25 25 L 35 25 Q 45 0 35 -25 Z" fill="#ff0000" filter="url(#glow)"/>
+                            <g class="wheel-spin">
+                                <circle r="44" fill="url(#rimGlow)" opacity="0.3"/>
+                                <path d="M -40 0 L 40 0 M 0 -40 L 0 40 M -28 -28 L 28 28 M -28 28 L 28 -28" stroke="url(#goldAccents)" stroke-width="4"/>
+                                <circle r="10" fill="#222" stroke="url(#goldAccents)" stroke-width="2"/>
+                            </g>
+                        </g>
+                        <g transform="translate(610, 260)">
+                            <circle r="55" fill="#0a0a0a" stroke="#111" stroke-width="4"/>
+                            <circle r="40" fill="none" stroke="#555" stroke-width="8"/>
+                            <path d="M 25 -25 Q 35 0 25 25 L 35 25 Q 45 0 35 -25 Z" fill="#ff0000" filter="url(#glow)"/>
+                            <g class="wheel-spin">
+                                <circle r="44" fill="url(#rimGlow)" opacity="0.3"/>
+                                <path d="M -40 0 L 40 0 M 0 -40 L 0 40 M -28 -28 L 28 28 M -28 28 L 28 -28" stroke="url(#goldAccents)" stroke-width="4"/>
+                                <circle r="10" fill="#222" stroke="url(#goldAccents)" stroke-width="2"/>
+                            </g>
+                        </g>
+                    </g>
+                </svg>
+            </div>
+            <div class="hero-content fade-up" data-delay="0.4">
+                <h1>Define Your Journey</h1>
+                <p>Experience the pinnacle of automotive engineering and luxury.</p>
+                <div style="margin-top: 30px;">
+                    <a href="models.html" class="btn-primary">Explore Models</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Information (Original 'About' section) -->
+    <section class="about-section">
+        <div class="about-container">
+            <div class="about-text fade-up">
+                <h2>The Legacy of Zainab's Car</h2>
+                <div class="gold-line"></div>
+                <p>Founded on the principles of speed, luxury, and unmatched grace, Zainab's Car represents the zenith of modern automotive perfection. Every vehicle that bears our crest is a masterpiece crafted for those who demand nothing but the absolute best.</p>
+                <p>We blend cutting-edge aerodynamics with handcrafted interiors, ensuring that the driving experience transcends mere transportation.</p>
+            </div>
+            <div class="about-image fade-up" data-delay="0.2">
+                <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Zainab Interior">
+            </div>
+        </div>
+    </section>
+
+    <!-- New Middle Page Showcase -->
+    <section class="mid-showcase">
+        <div class="mid-showcase-text fade-up">
+            <h2>Aerodynamic Perfection</h2>
+            <p>Every curve serves a purpose. Every line commands respect.</p>
+        </div>
+        <div class="mid-showcase-image-container">
+            <img src="https://images.unsplash.com/photo-1503376713200-a6813ce820fb?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Exquisite Details" class="mid-car-image">
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>Zainab's Car</h3>
+                <p>Uncompromising luxury. Limitless performance.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Discover</h3>
+                <ul>
+                    <li><a href="models.html">Our Models</a></li>
+                    <li><a href="#">Innovation</a></li>
+                    <li><a href="#">Bespoke Experience</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Connect</h3>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="#">Book a Test Drive</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Zainab's Car. All rights reserved. Exceeding expectations deliberately.
+        </div>
+    </footer>
+
+    <!-- CSS specifically for index layout -->
+    <style>
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 120px 5% 50px;
+            overflow: hidden;
+        }
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            z-index: 2;
+            width: 100%;
+            max-width: 1400px;
+        }
+        .hero-animation {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+        .car-svg {
+            width: 100%;
+            max-width: 900px;
+            filter: drop-shadow(0 30px 40px rgba(0,0,0,0.9));
+            transform: perspective(1000px) rotateY(-15deg);
+            transition: transform 0.6s ease;
+        }
+        .car-svg:hover {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+        /* Scissor Door Animation */
+        @keyframes scissorDoor {
+            0%, 5% { transform: rotate(0deg); }
+            12% { transform: rotate(3deg); } /* Anticipation: slight push down */
+            30% { transform: rotate(75deg); } /* Action: open upwards with overshoot */
+            35%, 65% { transform: rotate(70deg); } /* Settle: hold open */
+            80% { transform: rotate(-4deg); } /* Slam down past 0 */
+            85%, 100% { transform: rotate(0deg); }
+        }
+        .lambo-door {
+            animation: scissorDoor 8s infinite ease-in-out;
+        }
+        /* Wheel Spin Animation */
+        @keyframes fastSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .wheel-spin {
+            animation: fastSpin 0.8s linear infinite;
+        }
+        /* Levitation / Suspension Engine Vibration */
+        @keyframes hoverSuspension {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(3px); }
+        }
+        .hypercar-body {
+            animation: hoverSuspension 1.5s infinite ease-in-out;
+            transform-origin: center;
+        }
+        .hero-content {
+            flex: 1;
+            z-index: 2;
+            text-align: left;
+        }
+        .hero h1 {
+            font-size: 4.5rem;
+            color: var(--color-gold);
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--color-text-muted);
+            letter-spacing: 2px;
+        }
+
+        
+        .about-section {
+            padding: 150px 10%;
+            background: linear-gradient(to bottom, var(--color-bg), var(--color-surface));
+        }
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        .gold-line {
+            width: 60px;
+            height: 3px;
+            background: var(--color-gold);
+            margin-bottom: 30px;
+        }
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--color-text-muted);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: -20px 20px 0px rgba(212, 175, 55, 0.2);
+            transition: transform 0.5s ease;
+        }
+        .about-image:hover img {
+            transform: scale(1.02);
+        }
+
+        /* Mid Showcase Styles */
+        .mid-showcase {
+            padding: 100px 0 150px;
+            text-align: center;
+            overflow: hidden;
+            background: var(--color-bg);
+        }
+        .mid-showcase-text h2 {
+            font-size: 3.5rem;
+            color: var(--color-gold);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        .mid-showcase-text p {
+            color: var(--color-text-muted);
+            margin-bottom: 60px;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+        .mid-showcase-image-container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+        }
+        .mid-car-image {
+            width: 100%;
+            height: auto;
+            transform: scale(1.2); /* Scaled up initially for GSAP */
+            transform-origin: center;
+            display: block;
+        }
+
+        @media (max-width: 900px) {
+            .hero-container {
+                flex-direction: column-reverse;
+                text-align: center;
+                margin-top: 40px;
+            }
+            .hero-content { text-align: center; }
+            .hero h1 { font-size: 3rem; }
+            .about-container { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .hero { padding: 100px 5% 50px; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; }
+            .about-section { padding: 80px 5%; }
+            .about-text h2 { font-size: 2rem; }
+            .mid-showcase { padding: 60px 0 80px; }
+            .mid-showcase-text h2 { font-size: 2.5rem; }
+            .mid-showcase-text p { font-size: 1rem; margin-bottom: 30px; }
+        }
+    </style>
+
+    <script src="script.js"></script>
+</body>
+</html>

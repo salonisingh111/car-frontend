@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Zainab's Car</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Zainab's Car</div>
+        <div class="nav-menu" id="nav-menu">
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="models.html">Models</a>
+                <a href="auth.html">Account</a>
+                <a href="contact.html" class="active">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <a href="auth.html" class="btn-primary">Sign In</a>
+            </div>
+        </div>
+        <div class="hamburger" id="hamburger">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="contact-header">
+        <h1 class="fade-up">Reach Out</h1>
+        <p class="fade-up" data-delay="0.2">Connect with our dedicated bespoke team.</p>
+    </header>
+
+    <!-- Contact Content -->
+    <section class="contact-section">
+        <div class="contact-container">
+            
+            <!-- Contact Info -->
+            <div class="contact-info fade-up">
+                <h2>Headquarters</h2>
+                <p>Visit our global design and engineering center.</p>
+                
+                <div class="info-block">
+                    <h4>Address</h4>
+                    <p>1 Luxury Drive<br>Apex Silicon Valley, CA 94000</p>
+                </div>
+                
+                <div class="info-block">
+                    <h4>Direct Line</h4>
+                    <p>+1 (800) ZAINAB-CAR<br>+1 (800) 725-6642</p>
+                </div>
+                
+                <div class="info-block">
+                    <h4>Email Inquiries</h4>
+                    <p>concierge@zainabcar.com</p>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-form fade-up" data-delay="0.3">
+                <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Message sent successfully. Our concierge will contact you shortly.');">
+                    <div class="input-group">
+                        <label>Your Name</label>
+                        <input type="text" placeholder="John Doe" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="client@example.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Model of Interest</label>
+                        <select required class="custom-select">
+                            <option value="">Select a model</option>
+                            <option value="phantom">Zainab Phantom</option>
+                            <option value="spectre">Zainab Spectre</option>
+                            <option value="velocity">Zainab Velocity</option>
+                            <option value="aura">Zainab Aura EV</option>
+                            <option value="other">General Inquiry</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Message</label>
+                        <textarea rows="5" placeholder="How can we assist you?" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary w-100">Send Message</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>Zainab's Car</h3>
+                <p>Uncompromising luxury. Limitless performance.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Discover</h3>
+                <ul>
+                    <li><a href="models.html">Our Models</a></li>
+                    <li><a href="#">Innovation</a></li>
+                    <li><a href="#">Bespoke Experience</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Connect</h3>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="#">Book a Test Drive</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Zainab's Car. All rights reserved. Exceeding expectations deliberately.
+        </div>
+    </footer>
+
+    <!-- Specific CSS for Contact -->
+    <style>
+        .contact-header {
+            height: 40vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(to bottom, var(--color-surface), var(--color-bg));
+            padding-top: 80px;
+        }
+        .contact-header h1 {
+            font-size: 4rem;
+            color: var(--color-gold);
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+        .contact-header p {
+            color: var(--color-text-muted);
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        .contact-section {
+            padding: 50px 10% 100px;
+        }
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            background: var(--color-surface);
+            padding: 50px;
+            border-radius: 10px;
+            border: 1px solid var(--color-border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .contact-info h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--color-gold);
+        }
+        .contact-info > p {
+            color: var(--color-text-muted);
+            margin-bottom: 40px;
+        }
+        .info-block {
+            margin-bottom: 30px;
+        }
+        .info-block h4 {
+            font-size: 1.1rem;
+            color: var(--color-text);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .info-block p {
+            color: var(--color-text-muted);
+            line-height: 1.6;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .input-group input, .input-group textarea, .custom-select {
+            width: 100%;
+            padding: 14px;
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
+            color: var(--color-text);
+            border-radius: 5px;
+            font-family: var(--font-body);
+            transition: var(--transition);
+        }
+        .input-group input:focus, .input-group textarea:focus, .custom-select:focus {
+            outline: none;
+            border-color: var(--color-gold);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+        .custom-select {
+            appearance: none;
+            cursor: pointer;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d4af37' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1em;
+        }
+        .w-100 {
+            width: 100%;
+        }
+
+        @media (max-width: 900px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 768px) {
+            .contact-header h1 { font-size: 2.5rem; }
+            .contact-header p { font-size: 1rem; }
+            .contact-section { padding: 40px 5% 80px; }
+            .contact-container { padding: 30px 20px; }
+            .contact-info h2 { font-size: 1.8rem; }
+        }
+    </style>
+
+    <script src="script.js"></script>
+</body>
+</html>
